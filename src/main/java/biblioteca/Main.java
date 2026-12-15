@@ -1,4 +1,5 @@
 package biblioteca;
+import java.util.List;
 
 import java.util.Scanner;
 
@@ -10,8 +11,8 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.0 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.1 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
@@ -42,6 +43,23 @@ public class Main {
                         case "5" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
                             System.out.println(biblioteca.eliminar(id) ? "Libro eliminado." : "Libro inexistente o prestado.");
+                        }
+                        case "6" -> {
+                            String texto = leer(entrada, "Título que desea buscar: ");
+                            List<Libro> encontrados = biblioteca.buscarPorTitulo(texto);
+
+                            if (encontrados.isEmpty()) {
+                                System.out.println("No se encontraron libros.");
+                            } else {
+                                for (Libro libro : encontrados) {
+                                    String estado = libro.disponible()
+                                            ? "Disponible"
+                                            : "Prestado a " + libro.prestatario();
+
+                                    System.out.printf("%d | %s | %s | %s%n",
+                                            libro.id(), libro.titulo(), libro.autor(), estado);
+                                }
+                            }
                         }
                         case "0" -> { System.out.println("Hasta pronto."); return; }
                         default -> System.out.println("Opción no válida.");

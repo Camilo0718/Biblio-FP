@@ -20,6 +20,19 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
+    public List<Libro> buscarPorTitulo(String texto) {
+        String busqueda = validar(texto).toLowerCase();
+        List<Libro> encontrados = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (libro.titulo().toLowerCase().contains(busqueda)) {
+                encontrados.add(libro);
+            }
+        }
+
+        return encontrados;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
