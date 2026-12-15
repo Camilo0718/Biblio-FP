@@ -25,3 +25,10 @@ Finalmente, mostrará los libros encontrados o un mensaje indicando que no exist
 - `Biblioteca.java`: contendrá el método encargado de buscar libros por título.
 - `Main.java`: incorporará la nueva opción en el menú.
 - `BuscarTituloTest.java`: contendrá las pruebas de la funcionalidad.
+
+## Requisitos de la búsqueda
+
+- El usuario podrá buscar libros escribiendo el título completo.
+- También podrá buscar utilizando solo una parte del título.
+- La búsqueda no distinguirá entre mayúsculas y minúsculas.
+- Si no hay coincidencias, se mostrará un mensaje indicando que no se encontraron libros.
