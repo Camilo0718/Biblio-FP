@@ -1,6 +1,7 @@
-package biblioteca;
-import java.util.List;
 
+package biblioteca;
+
+import java.util.List;
 import java.util.Scanner;
 
 /** Interfaz de consola. */
@@ -9,13 +10,16 @@ public class Main {
         Biblioteca biblioteca = new Biblioteca();
         biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
+
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.1 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.2 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n7. Buscar por autor\n0. Salir");
                 System.out.print("Opción: ");
+
                 if (!entrada.hasNextLine()) return;
                 String opcion = entrada.nextLine().strip();
+
                 try {
                     switch (opcion) {
                         case "1" -> {
@@ -61,7 +65,27 @@ public class Main {
                                 }
                             }
                         }
-                        case "0" -> { System.out.println("Hasta pronto."); return; }
+                        case "7" -> {
+                            String texto = leer(entrada, "Autor que desea buscar: ");
+                            List<Libro> encontrados = biblioteca.buscarPorAutor(texto);
+
+                            if (encontrados.isEmpty()) {
+                                System.out.println("No se encontraron libros.");
+                            } else {
+                                for (Libro libro : encontrados) {
+                                    String estado = libro.disponible()
+                                            ? "Disponible"
+                                            : "Prestado a " + libro.prestatario();
+
+                                    System.out.printf("%d | %s | %s | %s%n",
+                                            libro.id(), libro.titulo(), libro.autor(), estado);
+                                }
+                            }
+                        }
+                        case "0" -> {
+                            System.out.println("Hasta pronto.");
+                            return;
+                        }
                         default -> System.out.println("Opción no válida.");
                     }
                 } catch (IllegalArgumentException ex) {
