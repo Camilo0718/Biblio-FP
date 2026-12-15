@@ -1,3 +1,4 @@
+
 package biblioteca;
 
 import java.util.ArrayList;
@@ -26,6 +27,19 @@ public class Biblioteca {
 
         for (Libro libro : libros.values()) {
             if (libro.titulo().toLowerCase().contains(busqueda)) {
+                encontrados.add(libro);
+            }
+        }
+
+        return encontrados;
+    }
+
+    public List<Libro> buscarPorAutor(String texto) {
+        String busqueda = validar(texto).toLowerCase();
+        List<Libro> encontrados = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (libro.autor().toLowerCase().contains(busqueda)) {
                 encontrados.add(libro);
             }
         }
