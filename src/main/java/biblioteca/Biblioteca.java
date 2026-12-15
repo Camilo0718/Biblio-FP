@@ -47,6 +47,30 @@ public class Biblioteca {
         return encontrados;
     }
 
+    public List<Libro> listarDisponibles() {
+        List<Libro> disponibles = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (libro.disponible()) {
+                disponibles.add(libro);
+            }
+        }
+
+        return disponibles;
+    }
+
+    public List<Libro> listarPrestados() {
+        List<Libro> prestados = new ArrayList<>();
+
+        for (Libro libro : libros.values()) {
+            if (!libro.disponible()) {
+                prestados.add(libro);
+            }
+        }
+
+        return prestados;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible()) return false;
