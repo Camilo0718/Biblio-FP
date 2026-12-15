@@ -16,3 +16,10 @@ El programa buscará coincidencias entre los autores registrados en la bibliotec
 - Permitir búsquedas parciales.
 - No distinguir entre mayúsculas y minúsculas.
 - Mostrar un mensaje cuando no se encuentren resultados.
+
+## 4. Requisitos
+
+- El usuario podrá buscar por nombre completo del autor.
+- También podrá buscar utilizando una parte del nombre.
+- La búsqueda no distinguirá entre mayúsculas y minúsculas.
+- Si no existen coincidencias, se mostrará un mensaje informativo.
