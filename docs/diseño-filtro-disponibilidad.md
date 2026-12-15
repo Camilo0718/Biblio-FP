@@ -19,3 +19,10 @@ El programa mostrará únicamente los libros que correspondan a la opción selec
 - Mostrar todos los libros prestados.
 - Diferenciar claramente ambos estados.
 - Mostrar un mensaje cuando no haya libros en la categoría seleccionada.
+
+## 4. Requisitos
+
+- El usuario podrá seleccionar la opción de libros disponibles.
+- El usuario podrá seleccionar la opción de libros prestados.
+- El sistema mostrará únicamente los libros de la categoría seleccionada.
+- Si no hay libros en esa categoría, mostrará un mensaje informativo.
