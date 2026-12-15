@@ -13,8 +13,8 @@ public class Main {
 
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.2 ===");
-                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n7. Buscar por autor\n0. Salir");
+                System.out.println("\n=== Biblioteca-FP v1.3 ===");
+                System.out.println("1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar por título\n7. Buscar por autor\n8. Listar libros disponibles\n9. Listar libros prestados\n0. Salir");
                 System.out.print("Opción: ");
 
                 if (!entrada.hasNextLine()) return;
@@ -79,6 +79,32 @@ public class Main {
 
                                     System.out.printf("%d | %s | %s | %s%n",
                                             libro.id(), libro.titulo(), libro.autor(), estado);
+                                }
+                            }
+                        }
+                        case "8" -> {
+                            List<Libro> disponibles = biblioteca.listarDisponibles();
+
+                            if (disponibles.isEmpty()) {
+                                System.out.println("No hay libros disponibles.");
+                            } else {
+                                System.out.println("=== Libros disponibles ===");
+                                for (Libro libro : disponibles) {
+                                    System.out.printf("%d | %s | %s | Disponible%n",
+                                            libro.id(), libro.titulo(), libro.autor());
+                                }
+                            }
+                        }
+                        case "9" -> {
+                            List<Libro> prestados = biblioteca.listarPrestados();
+
+                            if (prestados.isEmpty()) {
+                                System.out.println("No hay libros prestados.");
+                            } else {
+                                System.out.println("=== Libros prestados ===");
+                                for (Libro libro : prestados) {
+                                    System.out.printf("%d | %s | %s | Prestado a %s%n",
+                                            libro.id(), libro.titulo(), libro.autor(), libro.prestatario());
                                 }
                             }
                         }
